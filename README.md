@@ -1,58 +1,153 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# VYNL SOUL
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Локальный музыкальный плеер для тех, кто слушает оригиналы.**
 
-## About Laravel
+Свои треки без «чистых» версий, без muted-слов, без того, что осталось после чужой модерации. Ты загружаешь свою музыку — ты её и слушаешь. Целиком.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+> *Слушай оригинал, а не то, что осталось после модерации.*
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Возможности
 
-## Learning Laravel
+| | |
+|---|---|
+| **Локальная библиотека** | Загрузка треков целой папкой, drag-n-drop, теги и обложки |
+| **Оригинальное звучание** | Никаких radio-edit — треки играют так, как записал артист |
+| **8-полосный эквалайзер** | 60 Hz – 15 kHz, ±12 dB, пресеты: Flat / Bass / Vocal / Rock / Jazz |
+| **LRC-тексты** | Синхронная прокрутка и подсветка строк в реальном времени |
+| **Личный кабинет** | Статистика прослушиваний: график по месяцам, топ-треки, стрики |
+| **Две темы** | Cream (день) и Coal (ночь), выбор запоминается, без вспышки при загрузке |
+| **Винил** | Вращающийся диск с блеском, тонарм опускается при play |
+| **Auth** | Регистрация, вход, восстановление пароля (Laravel Breeze-совместимо) |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Технологии
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Laravel** — бэкенд, Blade-шаблоны, Eloquent
+- **Tailwind CSS через Vite** — не CDN, полноценный билд
+- **Vanilla JS** — Web Audio API (EQ), IntersectionObserver (анимации)
+- Шрифты: **Playfair Display** (заголовки), **Inter** (текст), **JetBrains Mono** (метки/цифры)
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Требования
 
-## Agentic Development
+- PHP ≥ 8.2
+- Composer
+- Node.js ≥ 18 + npm
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Установка
 
 ```bash
-composer require laravel/boost --dev
+# 1. Клонируем
+git clone <your-repo-url> vynl-soul
+cd vynl-soul
 
-php artisan boost:install
+# 2. PHP-зависимости
+composer install
+
+# 3. Окружение
+cp .env.example .env
+php artisan key:generate
+
+# 4. Указать подключение к БД в .env
+#    DB_CONNECTION=mysql / sqlite — на выбор
+
+# 5. Миграции
+php artisan migrate
+
+# 6. Frontend-зависимости и сборка
+npm install
+npm run dev        # dev-режим (Vite)
+# или
+npm run build      # прод-сборка
+
+# 7. Поехали
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Открыть `http://localhost:8000` — увидишь лендинг.
 
-## Contributing
+## Структура проекта (frontend-часть)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```
+resources/
+├── css/
+│   └── app.css                  # @import Google Fonts + директивы Tailwind
+├── js/
+│   └── app.js                   # точка входа Vite
+└── views/
+    ├── welcome.blade.php        # лендинг (hero, EQ-демо, LRC-демо, кабинет, CTA)
+    └── layouts/
+        └── guest.blade.php      # сплит-лейаут auth-страниц: aside (винил) + main (форма)
+    └── auth/
+        ├── login.blade.php      # СТОРОНА A — вход
+        └── register.blade.php   # СТОРОНА B — регистрация
+tailwind.config.js               # палитра, шрифты, darkMode: 'class'
+```
 
-## Code of Conduct
+## Дизайн-система
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Палитра
 
-## Security Vulnerabilities
+| Токен | HEX | Назначение |
+|---|---|---|
+| `cream` | `#F7F3EA` | фон светлой темы |
+| `ink` | `#161412` | текст светлой темы |
+| `ember` | `#E04E2A` | акцент (основной) |
+| `flame` | `#FF5A36` | акцент-хайлайт (hover, glow) |
+| `coal` | `#141311` | фон тёмной темы |
+| `bone` | `#F0EAE0` | текст тёмной темы |
+| `sand` | `#B8A97F` | вторичный / метки |
+| `line` | `#E4DCC9` | границы (светлая) |
+| `doline` | `#2B2722` | границы (тёмная) |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Тема переключается классом `.dark` на `<html>` (`darkMode: 'class'` в `tailwind.config.js`), значение хранится в `localStorage('vs-theme')`. Инлайн-скрипт в `<head>` применяет тему до отрисовки — без вспышки белого.
 
-## License
+### Типографика
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **Playfair Display** — заголовки, цифры секций, цитаты
+- **Inter** — основной текст, кнопки, формы
+- **JetBrains Mono** — тех-метки, таймкоды, подписи «SIDE A / SIDE B»
+
+### Фирменные элементы
+
+- **Винил** — CSS: `repeating-radial-gradient` (борозды) + `conic-gradient` (блик), вращение `@keyframes spin 1.8s linear infinite`
+- **В бегущей строке** — marquee с ключевыми словами («explicit by design», «no edits» и т.д.)
+- **Reveal-анимации** — `.reveal` + IntersectionObserver, элементы всплывают при скролле
+
+## Эквалайзер (демо на лендинге)
+
+8 полос: `60 Hz · 150 Hz · 400 Hz · 1 kHz · 2.4 kHz · 6 kHz · 10 kHz · 15 kHz`, усиление ±12 dB. SVG-кривая строится по точкам (`smoothPath()`), пресеты применяются одним кликом. В плеере то же управление ляжет на `BiquadFilterNode` из Web Audio API.
+
+## LRC (демо на лендинге)
+
+Строки текста подсвечиваются по таймеру (шаг 1.7 с), контейнер плавно прокручивается через `translateY`. В проде — парсер `.lrc`-файлов с привязкой к `audio.currentTime`.
+
+## Маршруты
+
+| URI | View | Описание |
+|---|---|---|
+| `/` | `welcome` | лендинг |
+| `/login` | `auth.login` | вход |
+| `/register` | `auth.register` | регистрация |
+| `/forgot-password` | `auth.forgot-password` | восстановление пароля |
+
+Все auth-формы — стандартный Breeze-контракт: `@csrf`, `old('...')`, директивы `@error`, `route()`-ссылки. Если ставишь Breeze — вьюхи просто ложатся поверх его роутов и контроллеров без правок бэкенда.
+
+## Планы (roadmap)
+
+- [ ] Страница «Забыли пароль?» в фирменном стиле
+- [ ] Библиотека: сетка альбомов, загрузка папкой
+- [ ] Плеер: очередь, shuffle, repeat
+- [ ] Полноценный EQ на Web Audio API
+- [ ] LRC-парсер + редактор текстов
+- [ ] Кабинет: полная статистика прослушиваний
+- [ ] Русификация сообщений (`lang/ru/`)
+- [ ] PWA — оффлайн-режим
+
+## Права
+
+Проект — личный плеер для **собственной** музыки. Пользователь сам отвечает за соблюдение прав на загружаемые им файлы. Дистрибуция контента не предусмотрена.
+
+---
+
+**VYNL SOUL** — оригинал уже ждёт.
